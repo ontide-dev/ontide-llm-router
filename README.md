@@ -7,13 +7,16 @@ Transparent OpenAI- and Anthropic-compatible proxy with ordered failover, a circ
 - **Zero translation loss.** Requests and responses are relayed byte-for-byte; we only rewrite `model`.
 - **Failover before the first byte.** 402 / 429 / 500 / 502 / 503 / 529, connect and TTFB timeouts are retried on the next provider *before* your client sees anything.
 - **Circuit breaker.** A dead provider costs one request, not every request. It recovers by itself.
-- **Boring on purpose.** ~700 lines, no plugins, no config language.
+- **Boring on purpose.** 874 lines of source (634 lines of tests), no plugins, no config language.
 
 ```text
-client ──► :4099 ──► [1] deepseek  cheap   ─┐
-                     [2] qwen      mid     ├─ first healthy answer wins
-                     [3] openai    strong  │
-                     [4] ollama    local   ┘
+Claude Code ─┐
+OpenCode ────┼──► 127.0.0.1:4099 ──► [1] deepseek ──► 429 + Retry-After ──► cooldown
+Codex ───────┘                  │
+                                └──► [2] qwen ──► 200 text/event-stream ──► your client
+  next request: [1] stays skipped while cooling, and is retried once it expires
+  if every provider is cooling, the soonest-expiring one is tried anyway
+  failover stops at the first byte; after that the stream is committed
 ```
 
 ---
@@ -21,7 +24,7 @@ client ──► :4099 ──► [1] deepseek  cheap   ─┐
 ## 30-second quickstart
 
 ```bash
-git clone <this-repo> && cd ontide-llm-router
+git clone https://github.com/ontide-dev/ontide-llm-router && cd ontide-llm-router
 cp router.config.example.json router.config.json
 
 # put your keys in the environment, never in the file
