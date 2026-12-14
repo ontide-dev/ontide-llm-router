@@ -1,0 +1,34 @@
+{
+  "name": "ontide-llm-router",
+  "version": "0.1.0",
+  "description": "Ultra-lightweight, zero-dependency local LLM failover and cost-tiering router for OpenAI- and Anthropic-compatible APIs.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "ontide-router": "bin/ontide-router.mjs"
+  },
+  "scripts": {
+    "start": "node bin/ontide-router.mjs --config router.config.json",
+    "test": "node --test",
+    "check": "node --check bin/ontide-router.mjs && node --check src/config.mjs && node --check src/breaker.mjs && node --check src/upstream.mjs && node --check src/router.mjs && node --check src/server.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "router.config.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "llm",
+    "router",
+    "failover",
+    "openai",
+    "anthropic",
+    "ollama",
+    "zero-dependency"
+  ]
+}

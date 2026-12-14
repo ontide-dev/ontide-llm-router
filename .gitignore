@@ -1,0 +1,5 @@
+node_modules/
+coverage/
+*.log
+router.config.json
+.DS_Store
