@@ -1,4 +1,9 @@
-# ontide-router
+# ontide-llm-router
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](https://nodejs.org/)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
+[![Release v0.1.0](https://img.shields.io/github/v/release/ontide-dev/ontide-llm-router)](https://github.com/ontide-dev/ontide-llm-router/releases/tag/v0.1.0)
 
 **A single local endpoint in front of every LLM you already pay for.**
 Transparent OpenAI- and Anthropic-compatible proxy with ordered failover, a circuit breaker, and streaming that stays streaming.
@@ -18,6 +23,15 @@ Codex ───────┘                  │
   if every provider is cooling, the soonest-expiring one is tried anyway
   failover stops at the first byte; after that the stream is committed
 ```
+
+### Why `ontide-llm-router` vs. heavier gateways?
+
+| Dimension | `ontide-llm-router` | LiteLLM Proxy | One-API / New-API |
+|---|---|---|---|
+| **Runtime & Dependencies** | Node 20+ stdlib only (**0 deps**, no `npm install`) | Python + pip/Docker + optional Postgres/Redis | Go binary/Docker + SQLite/MySQL + Web UI |
+| **Protocol Handling** | Byte-for-byte native OpenAI & Anthropic SSE relay | Translates requests across 100+ providers | Multi-channel billing & key-management hub |
+| **Failover & Circuit Breaker** | Pre-first-byte retry + `Retry-After` cooldown + anti-deadlock | Configurable router retries & cooldowns | Channel priority & auto-disable |
+| **Best Fit** | Local solo-dev / CLI coding agents (Claude Code, OpenCode, Codex) | Multi-team org gateway with spend tracking | Hosted multi-user API reseller / team portal |
 
 ---
 
